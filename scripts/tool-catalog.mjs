@@ -65,6 +65,19 @@ export const tools = [
     enabled: flag('Включить формирование уведомлений.'), leadDays: { type: 'array', minItems: 1, maxItems: 20, uniqueItems: true, items: { type: 'integer', minimum: 0, maximum: 90 } },
   }),
   tool('vb_ack_notification', 'Отметить уведомление прочитанным или отложить повтор до даты. Не закрывает обязательство и не переносит его срок.', { id: identifier, snoozeUntil: day }, ['id'], false, true),
+  tool('vb_prepare_calendar_reminders', 'Подготовить локальный файл .ics с уведомлениями в момент начала событий для «Календаря» macOS. Сначала покажите подготовленные события и спросите явное разрешение на открытие «Календаря» и импорт. Статус ready-to-import означает, что файл готов к импорту.', {
+    reminders: {
+      type: 'array', minItems: 1, maxItems: 100,
+      items: {
+        type: 'object',
+        properties: {
+          message: text('Текст напоминания.', 4000),
+          remindAt: text('Дата и время в ISO 8601 с часовым смещением, например 2026-11-10T10:00:00+03:00.', 40),
+        },
+        required: ['message', 'remindAt'], additionalProperties: false,
+      },
+    },
+  }, ['reminders'], false, true),
 ];
 
 export function validateArguments(schema, value, location = 'arguments') {
